@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Builder — Sign In</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <a href="index.html" class="logo">AI <span>Resume</span> Builder</a>
+        <nav class="nav-actions">
+          <a href="builder.html" class="btn btn-secondary btn-sm">Resume tools</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <h1>Build and optimize resumes for ATS</h1>
+        <p>
+          Upload or paste your resume with a job description for AI suggestions, or create a structured
+          resume from scratch. Sign in to save everything securely in MongoDB.
+        </p>
+      </section>
+
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" data-tab="login">Login</button>
+        <button type="button" class="tab-btn" data-tab="register">Register</button>
+      </div>
+
+      <div id="auth-msg" class="msg" role="alert"></div>
+
+      <div id="panel-login" class="auth-panel active card">
+        <form id="form-login" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">Login</button>
+        </form>
+      </div>
+
+      <div id="panel-register" class="auth-panel card">
+        <form id="form-register" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" name="name" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" name="email" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <input type="password" id="reg-password" name="password" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">Create account</button>
+        </form>
+      </div>
+
+      <footer class="site-footer">Secure JWT authentication · MongoDB Atlas storage</footer>
+    </div>
+
+    <div id="loading" class="loading-overlay" aria-hidden="true">
+      <div class="loading-inner">
+        <div class="spinner" aria-label="Loading"></div>
+        <p class="loading-text">Please wait…</p>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

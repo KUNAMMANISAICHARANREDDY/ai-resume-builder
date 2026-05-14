@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATS Results — AI Resume Builder</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- jsPDF (UMD) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <a href="dashboard.html" class="logo">AI <span>Resume</span> Builder</a>
+        <nav class="nav-actions">
+          <a href="builder.html" class="btn btn-secondary btn-sm">Back to builder</a>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+        </nav>
+      </header>
+
+      <div id="result-msg" class="msg" role="alert"></div>
+
+      <div class="card-grid cols-2">
+        <section class="card">
+          <h2 style="margin-top: 0">ATS score</h2>
+          <div class="score-wrap">
+            <div id="score-circle" class="score-circle" style="--score: 0; --color: var(--error)">
+              <div class="score-circle-inner"><span id="score-value">0</span></div>
+            </div>
+            <p id="score-label" class="score-label">Poor</p>
+            <p id="model-meta" style="margin: 0; font-size: 0.88rem; color: var(--text-muted); text-align: center"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top: 0">Missing keywords</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0">
+            Keywords from the job description that were weak or missing in your resume.
+          </p>
+          <div id="kw-tags" class="tag-list"></div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 1.25rem">
+        <h2 style="margin-top: 0">Suggestions</h2>
+        <div id="suggestions" class="suggestions"></div>
+      </section>
+
+      <section class="card" style="margin-top: 1.25rem">
+        <h2 style="margin-top: 0">Optimized resume</h2>
+        <div id="resume-preview" class="resume-preview" aria-live="polite"></div>
+        <div class="btn-row">
+          <button type="button" id="btn-copy" class="btn btn-primary">Copy to clipboard</button>
+          <button type="button" id="btn-copy-claude" class="btn btn-primary">Copy prompt for Claude</button>
+          <button type="button" id="btn-pdf" class="btn btn-secondary">Download as PDF</button>
+          <button type="button" id="btn-docx" class="btn btn-secondary">Download as DOCX</button>
+          <button type="button" id="btn-save-account" class="btn btn-accent">Save to my account</button>
+        </div>
+
+        <div class="claude-hint" role="note">
+          <p class="claude-hint-title">Next step — polish this resume in Claude</p>
+          <ol class="claude-hint-steps">
+            <li>Click <strong>Copy prompt for Claude</strong> (includes job description, ATS notes, and the draft below).</li>
+            <li>Open <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a> in a new tab.</li>
+            <li>Paste into a new chat and send. Ask Claude to tighten bullets, fix grammar, or match a one-page format.</li>
+            <li>Copy Claude’s final version back into your CV file or the builder if you edit further.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <div id="loading" class="loading-overlay" aria-hidden="true">
+      <div class="loading-inner">
+        <div class="spinner" aria-label="Loading"></div>
+        <p class="loading-text">Working…</p>
+      </div>
+    </div>
+
+    <script type="module" src="js/result.js"></script>
+  </body>
+</html>

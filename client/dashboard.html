@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AI Resume Builder</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <a href="dashboard.html" class="logo">AI <span>Resume</span> Builder</a>
+        <nav class="nav-actions">
+          <a href="builder.html" class="btn btn-primary btn-sm">Create new resume</a>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Logout</button>
+        </nav>
+      </header>
+
+      <section class="card" style="margin-bottom: 1.5rem">
+        <h1 style="margin: 0 0 0.35rem; font-size: 1.5rem">Welcome, <span id="welcome-name">there</span></h1>
+        <p style="margin: 0; color: var(--text-muted)">
+          Your saved analyses and resumes appear below. Open the builder to analyze an upload or fill every
+          section from scratch.
+        </p>
+      </section>
+
+      <div id="dash-msg" class="msg" role="alert"></div>
+
+      <h2 style="font-size: 1.2rem; margin-bottom: 1rem">Saved resumes</h2>
+      <div id="resume-list" class="card-grid cols-2"></div>
+    </div>
+
+    <div id="loading" class="loading-overlay" aria-hidden="true">
+      <div class="loading-inner">
+        <div class="spinner" aria-label="Loading"></div>
+        <p class="loading-text">Loading…</p>
+      </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
